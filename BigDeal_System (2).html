@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>BIG DEAL – Investment Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f7f5f0;--surface:#fff;--surface2:#f0ede6;--surface3:#e6e2d8;
+  --text:#1c1a14;--text2:#5a5648;--text3:#9a9080;
+  --border:#ddd8cc;--border2:#c8c0b0;
+  --green:#174a2e;--green2:#1f6b42;--green3:#e8f2ec;--green4:#a8d4b8;
+  --gold:#8a6010;--gold2:#c49020;--gold3:#fdf4dc;--gold4:#e8c870;
+  --red:#7a1818;--red2:#c43030;--red3:#fdeaea;--red4:#e8a0a0;
+  --blue:#1a3060;--blue2:#2a50a0;--blue3:#e8eef8;
+  --orange:#7a3808;--orange2:#c46020;--orange3:#fdf0e4;
+  --r:8px;--rlg:14px;--rxl:20px;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.14);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+
+/* ===== LOGIN SCREEN ===== */
+#login-screen{position:fixed;inset:0;background:linear-gradient(135deg,var(--green) 0%,#0d3020 60%,#1a4a10 100%);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.login-card{background:#fff;border-radius:var(--rxl);padding:40px 36px;width:100%;max-width:400px;box-shadow:var(--shadow-lg)}
+.login-logo{text-align:center;margin-bottom:28px}
+.login-logo-text{font-family:'Playfair Display',serif;font-size:32px;font-weight:800;color:var(--green);letter-spacing:1px}
+.login-logo-sub{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-top:4px}
+.login-divider{width:40px;height:3px;background:var(--gold2);margin:12px auto}
+.login-title{font-size:15px;font-weight:500;color:var(--text2);text-align:center;margin-bottom:24px}
+.login-field{margin-bottom:16px}
+.login-field label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text2);margin-bottom:6px}
+.login-field input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--bg);color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;transition:border 0.2s}
+.login-field input:focus{outline:none;border-color:var(--green2)}
+.login-btn{width:100%;padding:13px;background:var(--green);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.5px;transition:background 0.2s;margin-top:6px}
+.login-btn:hover{background:var(--green2)}
+.login-err{color:var(--red2);font-size:12px;text-align:center;margin-top:10px;min-height:18px}
+.login-hint{font-size:11px;color:var(--text3);text-align:center;margin-top:16px;line-height:1.8}
+
+/* ===== APP LAYOUT ===== */
+#app{display:none;min-height:100vh}
+.app-inner{display:flex;min-height:100vh}
+
+/* ===== SIDEBAR ===== */
+.sidebar{width:240px;min-width:240px;background:var(--green);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;transition:transform 0.3s;overflow-y:auto}
+.sidebar-brand{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.sidebar-brand-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:0.5px}
+.sidebar-brand-sub{font-size:9px;color:rgba(255,255,255,0.45);letter-spacing:2.5px;text-transform:uppercase;margin-top:3px}
+.sidebar-user{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:10px}
+.sidebar-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.sidebar-user-name{font-size:13px;font-weight:600;color:#fff;line-height:1.3}
+.sidebar-user-role{font-size:10px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px}
+.nav{padding:10px 0;flex:1}
+.nav-section{padding:14px 18px 5px;font-size:9px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:2px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;cursor:pointer;color:rgba(255,255,255,0.65);font-size:13px;transition:all 0.15s;border-left:3px solid transparent;user-select:none}
+.nav-item:hover{background:rgba(255,255,255,0.08);color:#fff}
+.nav-item.active{background:rgba(255,255,255,0.13);color:#fff;border-left-color:var(--gold2)}
+.nav-item i{font-size:16px;width:20px;flex-shrink:0;text-align:center}
+.sidebar-footer{padding:14px 18px;border-top:1px solid rgba(255,255,255,0.1)}
+.logout-btn{width:100%;padding:9px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.15);border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.15s}
+.logout-btn:hover{background:rgba(255,255,255,0.15);color:#fff}
+
+/* ===== MOBILE TOP BAR ===== */
+.topbar{display:none;background:var(--green);padding:12px 16px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-brand{font-family:'Playfair Display',serif;font-size:18px;color:#fff;font-weight:700}
+.topbar-menu{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:4px}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99}
+
+/* ===== MAIN ===== */
+.main{flex:1;margin-left:240px;min-height:100vh;background:var(--bg)}
+.page-header{padding:24px 24px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.page-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--text)}
+.page-sub{font-size:12px;color:var(--text3);margin-top:3px}
+.hidden{display:none!important}
+
+/* ===== STATS ===== */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px 24px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);padding:16px 18px;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-g::after{background:linear-gradient(90deg,var(--green2),var(--green3))}
+.stat-o::after{background:linear-gradient(90deg,var(--gold2),var(--gold4))}
+.stat-b::after{background:linear-gradient(90deg,var(--blue2),#a0b8e8)}
+.stat-r::after{background:linear-gradient(90deg,var(--red2),var(--red4))}
+.stat-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:7px}
+.stat-val{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--text);line-height:1.2}
+.stat-note{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* ===== CARDS ===== */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface2)}
+.card-title{font-size:13px;font-weight:700;color:var(--text);letter-spacing:0.2px}
+
+/* ===== TABLES ===== */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:500px}
+.tbl th{padding:10px 14px;text-align:left;font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--surface2)}
+.tbl .num{text-align:right;font-family:'Playfair Display',serif}
+
+/* ===== BUTTONS ===== */
+.btn{padding:8px 16px;border-radius:var(--r);font-size:12.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);background:var(--surface);color:var(--text);transition:all 0.15s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--surface2)}
+.btn-primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-primary:hover{background:var(--green2)}
+.btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-red:hover{background:var(--red2)}
+.btn-orange{background:var(--orange);color:#fff;border-color:var(--orange)}
+.btn-orange:hover{background:var(--orange2)}
+.btn-sm{padding:5px 12px;font-size:11.5px}
+.btn-xs{padding:3px 9px;font-size:11px}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+
+/* ===== PILLS ===== */
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:0.2px;white-space:nowrap}
+.pill-g{background:var(--green3);color:var(--green)}
+.pill-r{background:var(--red3);color:var(--red2)}
+.pill-o{background:var(--gold3);color:var(--gold)}
+.pill-b{background:var(--blue3);color:var(--blue2)}
+.pill-gray{background:var(--surface3);color:var(--text2)}
+.pill-admin{background:var(--green);color:#fff}
+.pill-chair{background:var(--gold);color:#fff}
+.pill-member{background:var(--blue3);color:var(--blue2)}
+
+/* ===== FORMS ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px}
+.form-full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px}
+.field input,.field select,.field textarea{padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;transition:border 0.15s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green2)}
+.field input[readonly],.field input:disabled{background:var(--surface2);color:var(--text2)}
+.field .hint{font-size:10.5px;color:var(--text3);margin-top:2px}
+.form-actions{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;background:var(--surface2)}
+
+/* ===== MODAL ===== */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:500;padding:16px;overflow-y:auto}
+.modal{background:var(--surface);border-radius:var(--rlg);width:100%;max-width:580px;box-shadow:var(--shadow-lg);margin:auto;max-height:95vh;overflow-y:auto}
+.modal-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface2);position:sticky;top:0;z-index:1}
+.modal-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700}
+.modal-close{background:none;border:none;font-size:22px;color:var(--text3);cursor:pointer;line-height:1;padding:0 4px}
+.modal-close:hover{color:var(--text)}
+
+/* ===== ALERT ===== */
+.alert{padding:10px 14px;border-radius:var(--r);font-size:12.5px;display:flex;align-items:flex-start;gap:8px;border:1px solid;line-height:1.5}
+.alert-r{background:var(--red3);color:var(--red);border-color:var(--red4)}
+.alert-g{background:var(--green3);color:var(--green);border-color:var(--green4)}
+.alert-o{background:var(--gold3);color:var(--gold);border-color:var(--gold4)}
+
+/* ===== PREVIEW BOX ===== */
+.preview-box{background:var(--gold3);border:1px solid var(--gold4);border-radius:var(--r);padding:14px 16px}
+.preview-box .ptitle{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:8px}
+.mini-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.06);font-size:12.5px}
+.mini-row:last-child{border-bottom:none;font-weight:700;margin-top:4px;padding-top:10px}
+.mrl{color:var(--text2)}
+
+/* ===== SEARCH ===== */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:7px 12px}
+.search-box input{border:none;background:transparent;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;width:200px}
+
+/* ===== GUARANTORS ===== */
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gchip{background:var(--green3);border:1px solid var(--green4);border-radius:20px;padding:3px 10px;font-size:11.5px;color:var(--green);display:flex;align-items:center;gap:5px;font-weight:600}
+.gchip .rm{cursor:pointer;color:var(--red2);font-size:13px}
+
+/* ===== TABS ===== */
+.tabs{display:flex;border-bottom:2px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 16px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all 0.15s;user-select:none}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+
+/* ===== MEMBER ACCOUNT HERO ===== */
+.acct-hero{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);padding:22px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.acct-av{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.acct-info-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff}
+.acct-info-meta{font-size:11px;color:rgba(255,255,255,0.6);margin-top:3px}
+.acct-btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.acct-kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.acct-kpi{padding:14px 18px;border-right:1px solid var(--border)}
+.acct-kpi:last-child{border-right:none}
+.acct-kpi-label{font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-bottom:4px;font-weight:600}
+.acct-kpi-val{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+
+/* ===== PAYMENT PLAN ===== */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:16px}
+.plan-month{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;position:relative;overflow:hidden}
+.plan-month.paid{border-color:var(--green4);background:var(--green3)}
+.plan-month.partial{border-color:var(--gold4);background:var(--gold3)}
+.plan-month.late{border-color:var(--red4);background:var(--red3)}
+.plan-month.upcoming{opacity:0.65}
+.plan-month-name{font-weight:700;font-size:13px;margin-bottom:6px}
+.plan-progress{height:4px;background:var(--border);border-radius:2px;margin:8px 0;overflow:hidden}
+.plan-progress-bar{height:100%;border-radius:2px;background:var(--green2);transition:width 0.3s}
+
+/* ===== SECTION WRAPPER ===== */
+.section{padding:0 24px 24px}
+.section-top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px;flex-wrap:wrap;gap:8px}
+.section-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700}
+
+/* ===== ROLE BADGE ===== */
+.role-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay.open{display:block}
+  .main{margin-left:0}
+  .topbar{display:flex}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-full{grid-column:1}
+  .acct-kpis{grid-template-columns:1fr 1fr}
+  .acct-kpi:nth-child(2){border-right:none}
+  .acct-kpi:nth-child(1),.acct-kpi:nth-child(2){border-bottom:1px solid var(--border)}
+  .two-col{grid-template-columns:1fr!important}
+  .page-header{padding:16px 16px 0}
+  .section{padding:0 16px 20px}
+  .stats-row{padding:14px 16px}
+  .plan-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){
+  .stats-row{grid-template-columns:1fr}
+  .acct-kpis{grid-template-columns:1fr 1fr}
+  .plan-grid{grid-template-columns:1fr}
+  .acct-btns{width:100%;justify-content:flex-start}
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* READONLY OVERLAY */
+.readonly-overlay{position:absolute;inset:0;z-index:10;background:transparent;cursor:not-allowed}
+
+/* toast */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--text);color:#fff;padding:10px 18px;border-radius:var(--r);font-size:13px;font-weight:500;z-index:9999;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;transform:translateY(80px);opacity:0;transition:all 0.3s}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--green2)}
+.toast.error{background:var(--red2)}
+</style>
+
+</head><body>
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-text">BIG DEAL</div>
+      <div class="login-divider"></div>
+      <div class="login-logo-sub">Investment Group · Uganda</div>
+    </div>
+    <div class="login-title">Sign in to your account</div>
+    <div class="login-field">
+      <label>Username</label>
+      <input type="text" id="l-user" placeholder="Enter your username" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="l-pass" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <div class="login-err" id="login-err"></div>
+    <div class="login-hint">
+      <strong>Members:</strong> Username = your Account ID (e.g. M001)<br>
+      Default password = your phone number<br>
+      <strong>Admin:</strong> treasurer / chairperson
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- APP -->
+<div id="app">
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- MOBILE TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">BIG DEAL</div>
+  <button class="topbar-menu" onclick="openSidebar()"><i class="ti ti-menu-2"></i></button>
+</div>
+
+<div class="app-inner">
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-name">BIG DEAL</div>
+    <div class="sidebar-brand-sub">Investment Group</div>
+  </div>
+  <div class="sidebar-user">
+    <div class="sidebar-avatar" id="sb-avatar"></div>
+    <div>
+      <div class="sidebar-user-name" id="sb-name"></div>
+      <div class="sidebar-user-role" id="sb-role"></div>
+    </div>
+  </div>
+  <div class="nav" id="nav-links"></div>
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="doLogout()"><i class="ti ti-logout"></i> Sign Out</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main-area">
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="hidden">
+  <div class="page-header">
+    <div><div class="page-title">Dashboard</div><div class="page-sub" id="today-str"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-sm" onclick="downloadApp()"><i class="ti ti-download"></i> Download</button>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat stat-g"><div class="stat-label">Total Share Capital</div><div class="stat-val" id="ds-cap">—</div><div class="stat-note">All members</div></div>
+    <div class="stat stat-o"><div class="stat-label">Active Loan Balance</div><div class="stat-val" id="ds-loan">—</div><div class="stat-note">Outstanding</div></div>
+    <div class="stat stat-b"><div class="stat-label">Interest Earned</div><div class="stat-val" id="ds-int">—</div><div class="stat-note">Collected</div></div>
+    <div class="stat stat-r"><div class="stat-label">Overdue Loans</div><div class="stat-val" id="ds-over">—</div><div class="stat-note">Fines applied</div></div>
+  </div>
+  <div style="padding:0 24px 8px" id="dash-alerts"></div>
+  <div class="section">
+    <div class="two-col">
+      <div class="card"><div class="card-head"><span class="card-title">Recent Loans</span></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Member</th><th>Amount</th><th>Status</th></tr></thead><tbody id="dash-loan-rows"></tbody></table></div>
+      </div>
+      <div class="card"><div class="card-head"><span class="card-title">Top Share Capital</span></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Member</th><th>Account</th><th class="num">Capital</th></tr></thead><tbody id="dash-share-rows"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBERS LIST (admin only) -->
+<div id="page-members" class="hidden">
+  <div class="page-header">
+    <div><div class="page-title">Members</div><div class="page-sub">Manage group accounts</div></div>
+    <button class="btn btn-primary" onclick="openModal('m-add')"><i class="ti ti-plus"></i> Add Member</button>
+  </div>
+  <div style="padding:14px 24px 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <div class="search-box"><i class="ti ti-search" style="color:var(--text3)"></i><input type="text" placeholder="Search name or ID…" oninput="renderMemberList(this.value)"></div>
+    <span style="font-size:12px;color:var(--text3)" id="m-count"></span>
+  </div>
+  <div class="section">
+    <div class="card">
+      <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Account</th><th>Name</th><th>Role</th><th>Phone</th><th class="num">Share Capital</th><th>Loans</th><th>Actions</th></tr></thead>
+        <tbody id="member-rows"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBER ACCOUNT PAGE -->
+<div id="page-account" class="hidden">
+  <div class="acct-hero">
+    <div class="acct-av" id="acct-av"></div>
+    <div>
+      <div class="acct-info-name" id="acct-name"></div>
+      <div class="acct-info-meta" id="acct-meta"></div>
+    </div>
+    <div class="acct-btns" id="acct-btns"></div>
+  </div>
+  <div class="acct-kpis" id="acct-kpis"></div>
+  <div style="padding:0 24px 24px;margin-top:16px">
+    <div class="tabs" id="acct-tabs">
+      <div class="tab active" onclick="acctTab('shares',this)">Share Deposits</div>
+      <div class="tab" onclick="acctTab('loans',this)">Loans</div>
+      <div class="tab" onclick="acctTab('repayments',this)">Repayments</div>
+      <div class="tab" onclick="acctTab('plan',this)">Payment Plan</div>
+    </div>
+    <div id="acct-shares-panel">
+      <div class="card" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none">
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th class="num">Amount (UGX)</th><th class="num">Running Total</th><th>Type</th><th>Recorded By</th></tr></thead><tbody id="acct-share-rows"></tbody></table></div>
+      </div>
+    </div>
+    <div id="acct-loans-panel" class="hidden">
+      <div class="card" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none">
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Loan #</th><th class="num">Principal</th><th class="num">Balance</th><th>Taken</th><th>Deadline</th><th>Guarantors</th><th>Status</th><th>Fine</th></tr></thead><tbody id="acct-loan-rows"></tbody></table></div>
+      </div>
+    </div>
+    <div id="acct-repay-panel" class="hidden">
+      <div class="card" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none">
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Loan #</th><th class="num">Paid</th><th class="num">Interest</th><th class="num">Principal</th><th class="num">Balance After</th><th>Fine</th></tr></thead><tbody id="acct-repay-rows"></tbody></table></div>
+      </div>
+    </div>
+    <div id="acct-plan-panel" class="hidden">
+      <div class="card" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none">
+        <div style="padding:14px 18px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2)">
+          Monthly payment plan Jan–Nov. Interest (2.5%) is charged monthly on each active loan's principal.
+        </div>
+        <div id="acct-plan-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MY ACCOUNT (member self-view) -->
+<div id="page-myaccount" class="hidden">
+  <div class="page-header"><div><div class="page-title">My Account</div><div class="page-sub">Your personal statement (read-only)</div></div></div>
+  <!-- reuses same acct hero structure via renderMyAccount() -->
+  <div id="my-acct-body"></div>
+</div>
+
+<!-- SHARE CAPITAL -->
+<div id="page-shares" class="hidden">
+  <div class="page-header">
+    <div><div class="page-title">Share Capital</div><div class="page-sub">All deposits & deductions</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="openModal('s-add')"><i class="ti ti-plus"></i> Record Deposit</button>
+      <button class="btn btn-orange" onclick="openModal('s-deduct')"><i class="ti ti-minus"></i> Group Deduction</button>
+    </div>
+  </div>
+  <div class="section" style="padding-top:18px">
+    <div class="card">
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Date</th><th>Member</th><th>Account</th><th class="num">Amount</th><th>Type</th><th class="num">Member Total After</th><th>Note</th><th>By</th></tr></thead>
+        <tbody id="share-rows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOANS -->
+<div id="page-loans" class="hidden">
+  <div class="page-header">
+    <div><div class="page-title">Loans</div><div class="page-sub">2.5% interest per month on principal</div></div>
+    <button class="btn btn-primary" onclick="openModal('l-add')"><i class="ti ti-plus"></i> Issue Loan</button>
+  </div>
+  <div style="padding:10px 24px 0">
+    <div class="tabs" id="loan-tabs">
+      <div class="tab active" onclick="loanTab('all',this)">All</div>
+      <div class="tab" onclick="loanTab('active',this)">Active</div>
+      <div class="tab" onclick="loanTab('overdue',this)">Overdue</div>
+      <div class="tab" onclick="loanTab('cleared',this)">Cleared</div>
+    </div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div class="card" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none">
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Loan #</th><th>Member</th><th class="num">Principal</th><th class="num">Balance</th><th class="num">Interest/Mo</th><th>Taken</th><th>Deadline</th><th>Guarantors</th><th>Status</th><th>Fine</th></tr></thead>
+        <tbody id="loan-rows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- REPAYMENTS -->
+<div id="page-repayments" class="hidden">
+  <div class="page-header">
+    <div><div class="page-title">Repayments</div><div class="page-sub">Interest first, then principal</div></div>
+    <button class="btn btn-primary" onclick="openModal('r-add')"><i class="ti ti-plus"></i> Record Payment</button>
+  </div>
+  <div class="section" style="padding-top:18px">
+    <div class="card">
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Date</th><th>Loan #</th><th>Member</th><th class="num">Paid</th><th class="num">Interest</th><th class="num">Principal</th><th class="num">Balance After</th><th>Fine</th></tr></thead>
+        <tbody id="repay-rows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORTS -->
+<div id="page-reports" class="hidden">
+  <div class="page-header"><div><div class="page-title">Group Reports</div><div class="page-sub">Financial summaries</div></div>
+    <button class="btn btn-sm" onclick="window.print()"><i class="ti ti-printer"></i> Print</button>
+  </div>
+  <div style="padding:18px 24px 24px">
+    <div class="two-col">
+      <div>
+        <div class="card"><div class="card-head"><span class="card-title">Portfolio Summary</span></div><div style="padding:14px 16px" id="rep-port"></div></div>
+        <div class="card"><div class="card-head"><span class="card-title">Loan Book</span></div><div style="padding:14px 16px" id="rep-loans"></div></div>
+      </div>
+      <div>
+        <div class="card"><div class="card-head"><span class="card-title">Fines Register</span></div><div style="padding:14px 16px" id="rep-fines"></div></div>
+        <div class="card"><div class="card-head"><span class="card-title">At-Risk (Overdue)</span></div><div style="padding:14px 16px" id="rep-risk"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Member Summary</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Account</th><th>Member</th><th class="num">Share Capital</th><th>Active Loans</th><th class="num">Total Borrowed</th><th class="num">Interest Paid</th><th class="num">Fines</th></tr></thead>
+        <tbody id="rep-members"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- YEAR END -->
+<div id="page-yearend" class="hidden">
+  <div class="page-header"><div><div class="page-title">Year-end Sharing — November</div><div class="page-sub">Profit distributed proportional to share capital</div></div>
+    <button class="btn btn-sm" onclick="window.print()"><i class="ti ti-printer"></i> Print</button>
+  </div>
+  <div class="section" style="padding-top:18px">
+    <div class="card" style="margin-bottom:16px"><div class="card-head"><span class="card-title">Profit Pool</span></div><div style="padding:14px 16px" id="ye-pool"></div></div>
+    <div class="card"><div class="card-head"><span class="card-title">Distribution Table</span></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Account</th><th>Name</th><th class="num">Share Capital</th><th class="num">% Share</th><th class="num">Profit Share</th><th class="num">Total Payout</th></tr></thead>
+        <tbody id="ye-rows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- USER MANAGEMENT (admin only) -->
+<div id="page-users" class="hidden">
+  <div class="page-header"><div><div class="page-title">User Management</div><div class="page-sub">Credentials & roles</div></div></div>
+  <div class="section" style="padding-top:18px">
+    <div class="card">
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Account</th><th>Name</th><th>Username</th><th>Role</th><th>Password</th><th>Actions</th></tr></thead>
+        <tbody id="user-rows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main-area -->
+</div><!-- end app-inner -->
+</div><!-- end app -->
+
+<!-- ADD MEMBER -->
+<div class="modal-bg hidden" id="m-add">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">Add New Member</span><button class="modal-close" onclick="closeModal('m-add')">×</button></div>
+    <div class="form-grid">
+      <div class="field"><label>Full Name *</label><input id="mn-name" placeholder="e.g. Sarah Nakato"></div>
+      <div class="field"><label>Phone Number *</label><input id="mn-phone" placeholder="e.g. 0701234567"></div>
+      <div class="field"><label>National ID</label><input id="mn-nid" placeholder="e.g. CM12345678"></div>
+      <div class="field"><label>Date Joined *</label><input type="date" id="mn-joined"></div>
+      <div class="field form-full"><label>Address / Village</label><input id="mn-addr" placeholder="e.g. Makindye, Kampala"></div>
+      <div class="field"><label>Username (login)</label><input id="mn-user" placeholder="Auto = account ID"></div>
+      <div class="field"><label>Password</label><input id="mn-pass" placeholder="Default = phone number"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal('m-add')">Cancel</button>
+      <button class="btn btn-primary" onclick="addMember()"><i class="ti ti-check"></i> Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SHARE DEPOSIT -->
+<div class="modal-bg hidden" id="s-add">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">Record Share Deposit</span><button class="modal-close" onclick="closeModal('s-add')">×</button></div>
+    <div class="form-grid">
+      <div class="field"><label>Member *</label><select id="sa-member"></select></div>
+      <div class="field"><label>Amount (UGX) *</label><input type="number" id="sa-amount" placeholder="e.g. 200000"></div>
+      <div class="field"><label>Date *</label><input type="date" id="sa-date"></div>
+      <div class="field"><label>Recorded By</label><input id="sa-by" value="Treasurer"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal('s-add')">Cancel</button>
+      <button class="btn btn-primary" onclick="addShare()"><i class="ti ti-check"></i> Save Deposit</button>
+    </div>
+  </div>
+</div>
+
+<!-- GROUP DEDUCTION FROM SHARES -->
+<div class="modal-bg hidden" id="s-deduct">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">Group Contribution Deduction</span><button class="modal-close" onclick="closeModal('s-deduct')">×</button></div>
+    <div style="padding:14px 20px;background:var(--orange3);border-bottom:1px solid var(--border)">
+      <div class="alert alert-o"><i class="ti ti-alert-triangle"></i> This deducts from a member's share capital (e.g. group contribution, levy). This is recorded as a deduction not a deposit.</div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>Apply To *</label>
+        <select id="sd-scope" onchange="toggleDeductScope()">
+          <option value="single">Single Member</option>
+          <option value="all">All Members (equal amount each)</option>
+        </select>
+      </div>
+      <div class="field" id="sd-member-wrap"><label>Member *</label><select id="sd-member"></select></div>
+      <div class="field"><label>Amount to Deduct (UGX) *</label><input type="number" id="sd-amount" placeholder="e.g. 50000"></div>
+      <div class="field"><label>Date *</label><input type="date" id="sd-date"></div>
+      <div class="field form-full"><label>Reason / Note *</label><input id="sd-note" placeholder="e.g. Annual group contribution, Nov uniform levy"></div>
+      <div class="field"><label>Authorized By</label><input id="sd-by" value="Chairperson"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal('s-deduct')">Cancel</button>
+      <button class="btn btn-orange" onclick="doDeduction()"><i class="ti ti-check"></i> Apply Deduction</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT SHARE (direct edit) -->
+<div class="modal-bg hidden" id="s-edit">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">Edit Member Share Capital</span><button class="modal-close" onclick="closeModal('s-edit')">×</button></div>
+    <div class="form-grid">
+      <div class="field form-full"><label>Member</label><input id="se-name" readonly></div>
+      <div class="field"><label>Current Share Capital</label><input id="se-current" readonly></div>
+      <div class="field"><label>Action</label>
+        <select id="se-action" onchange="sePreview()">
+          <option value="add">Add to Share Capital</option>
+          <option value="deduct">Deduct from Share Capital</option>
+          <option value="set">Set Share Capital to exact amount</option>
+        </select>
+      </div>
+      <div class="field"><label>Amount (UGX) *</label><input type="number" id="se-amount" placeholder="e.g. 100000" oninput="sePreview()"></div>
+      <div class="field form-full"><label>Reason *</label><input id="se-reason" placeholder="e.g. Correction, contribution refund…"></div>
+      <div class="field"><label>Date</label><input type="date" id="se-date"></div>
+      <div class="field"><label>Authorized By</label><input id="se-by" value="Treasurer"></div>
+      <div id="se-preview-wrap" class="form-full hidden">
+        <div class="preview-box" id="se-preview"></div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal('s-edit')">Cancel</button>
+      <button class="btn btn-primary" onclick="applyShareEdit()"><i class="ti ti-check"></i> Apply Change</button>
+    </div>
+  </div>
+</div>
+
+<!-- ISSUE LOAN -->
+<div class="modal-bg hidden" id="l-add">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">Issue Loan</span><button class="modal-close" onclick="closeModal('l-add')">×</button></div>
+    <div class="form-grid">
+      <div class="field"><label>Borrower *</label><select id="la-member"></select></div>
+      <div class="field"><label>Amount (UGX) *</label><input type="number" id="la-amount" placeholder="e.g. 500000" oninput="loanCalcPreview()"></div>
+      <div class="field"><label>Date Taken *</label><input type="date" id="la-date" oninput="calcDeadline()"></div>
+      <div class="field"><label>Deadline (auto-calculated)</label><input id="la-deadline" readonly></div>
+      <div class="field form-full">
+        <label>Guarantors * (2–5)</label>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <select id="la-gpick" style="flex:1"></select>
+          <button class="btn btn-sm btn-primary" onclick="addGuarantor()"><i class="ti ti-plus"></i></button>
+        </div>
+        <div class="gchips" id="gchips"></div>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px" id="gmsg">0 selected (need 2–5)</div>
+      </div>
+      <div id="loan-preview-wrap" class="form-full hidden">
+        <div class="preview-box"><div class="ptitle">Loan Summary</div><div id="loan-preview"></div></div>
+      </div>
+      <div class="field form-full"><label>Purpose / Notes</label><input id="la-notes"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal('l-add')">Cancel</button>
+      <button class="btn btn-primary" onclick="issueLoan()"><i class="ti ti-check"></i> Issue Loan</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECORD REPAYMENT -->
+<div class="modal-bg hidden" id="r-add">
+  <div class="modal">
+    <div class="modal-head"><span class="modal-title">Record Loan Repayment</span><button class="modal-close" onclick="closeModal('r-add')">×</button></div>
+    <div class="form-grid">
+      <div class="field form-full"><label>Loan *</label>
+        <select id="ra-loan" onchange="showLoanInfo()"><option value="">-- select loan --</option></select>
+      </div>
+      <div id="ra-info-wrap" class="form-full hidden">
+        <div class="preview-box" id="ra-loan-det"></div>
+      </div>
+      <div class="field"><label>Payment Date *</label><input type="date" id="ra-date"></div>
+      <div class="field"><label>Amount Paid (UGX) *</label><input type="number" id="ra-amount" oninput="repayPreview()" placeholder="e.g. 100000"></div>
+      <div id="ra-preview-wrap" class="form-full hidden">
+        <div class="preview-box"><div class="ptitle">Payment Breakdown</div><div id="ra-preview"></div></div>
+      </div>
+      <div id="ra-fine-wrap" class="form-full hidden">
+        <div class="alert alert-r"><i class="ti ti-alert-triangle"></i> Loan is overdue — UGX 50,000 fine will be recorded.</div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal('r-add')">Cancel</button>
+      <button class="btn btn-primary" onclick="recordRepayment()"><i class="ti ti-check"></i> Record Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- REMOVE MEMBER CONFIRM -->
+<div class="modal-bg hidden" id="m-remove">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head"><span class="modal-title">Remove Member</span><button class="modal-close" onclick="closeModal('m-remove')">×</button></div>
+    <div style="padding:20px">
+      <div class="alert alert-r" style="margin-bottom:16px"><i class="ti ti-alert-triangle"></i> This will permanently remove this member and all their data. This cannot be undone.</div>
+      <p style="font-size:13px;color:var(--text2)">Are you sure you want to remove <strong id="rm-name"></strong> (<span id="rm-id"></span>)?</p>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal('m-remove')">Cancel</button>
+      <button class="btn btn-red" onclick="confirmRemoveMember()"><i class="ti ti-trash"></i> Remove Member</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESET PASSWORD -->
+<div class="modal-bg hidden" id="m-pwd">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head"><span class="modal-title">Reset Password</span><button class="modal-close" onclick="closeModal('m-pwd')">×</button></div>
+    <div class="form-grid" style="grid-template-columns:1fr">
+      <div class="field"><label>Member</label><input id="pwd-name" readonly></div>
+      <div class="field"><label>New Password *</label><input type="text" id="pwd-new" placeholder="Enter new password"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeModal('m-pwd')">Cancel</button>
+      <button class="btn btn-primary" onclick="savePassword()"><i class="ti ti-check"></i> Save Password</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =================== DATA ===================
+let members=[
+  {id:'M001',name:'Grace Nalwanga',phone:'0701234567',nid:'CF10001',address:'Makindye, Kampala',joined:'2024-01-15',shareCapital:1800000,role:'member'},
+  {id:'M002',name:'Harriet Nakato',phone:'0712345678',nid:'CF10002',address:'Ntinda, Kampala',joined:'2024-01-15',shareCapital:2400000,role:'member'},
+  {id:'M003',name:'Proscovia Namutebi',phone:'0723456789',nid:'CF10003',address:'Nansana, Wakiso',joined:'2024-01-15',shareCapital:1500000,role:'member'},
+  {id:'M004',name:'Dorothy Nansubuga',phone:'0734567890',nid:'CF10004',address:'Rubaga, Kampala',joined:'2024-02-01',shareCapital:2100000,role:'member'},
+  {id:'M005',name:'Immaculate Akello',phone:'0745678901',nid:'CF10005',address:'Kireka, Wakiso',joined:'2024-02-01',shareCapital:900000,role:'member'},
+];
+let users=[
+  {username:'treasurer',password:'treasurer2024',role:'treasurer',name:'Treasurer',memberId:null},
+  {username:'chairperson',password:'chair2024',role:'chairperson',name:'Chairperson',memberId:null},
+  {username:'M001',password:'0701234567',role:'member',memberId:'M001'},
+  {username:'M002',password:'0712345678',role:'member',memberId:'M002'},
+  {username:'M003',password:'0723456789',role:'member',memberId:'M003'},
+  {username:'M004',password:'0734567890',role:'member',memberId:'M004'},
+  {username:'M005',password:'0745678901',role:'member',memberId:'M005'},
+];
+let shareDeposits=[
+  {id:'SD001',memberId:'M001',amount:600000,date:'2024-01-15',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD002',memberId:'M002',amount:800000,date:'2024-01-15',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD003',memberId:'M003',amount:500000,date:'2024-01-15',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD004',memberId:'M001',amount:600000,date:'2024-04-10',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD005',memberId:'M004',amount:700000,date:'2024-02-01',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD006',memberId:'M002',amount:800000,date:'2024-05-12',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD007',memberId:'M005',amount:300000,date:'2024-02-01',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD008',memberId:'M004',amount:700000,date:'2024-06-01',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD009',memberId:'M001',amount:600000,date:'2024-07-01',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD010',memberId:'M002',amount:800000,date:'2024-08-01',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD011',memberId:'M003',amount:500000,date:'2024-04-01',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD012',memberId:'M005',amount:300000,date:'2024-05-01',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD013',memberId:'M003',amount:500000,date:'2024-07-01',type:'deposit',note:'',by:'Treasurer'},
+  {id:'SD014',memberId:'M005',amount:300000,date:'2024-08-01',type:'deposit',note:'',by:'Treasurer'},
+];
+let loans=[
+  {id:'LN001',memberId:'M001',amount:800000,balance:800000,dateTaken:'2025-01-05',deadline:'2025-02-05',guarantors:['M002','M003'],notes:'School fees',status:'active',fines:0},
+  {id:'LN002',memberId:'M003',amount:500000,balance:120000,dateTaken:'2024-10-15',deadline:'2024-11-15',guarantors:['M001','M004','M005'],notes:'Business',status:'overdue',fines:50000},
+  {id:'LN003',memberId:'M004',amount:1000000,balance:0,dateTaken:'2024-09-20',deadline:'2024-10-20',guarantors:['M001','M002'],notes:'Medical',status:'cleared',fines:0},
+];
+let repayments=[
+  {id:'RP001',loanId:'LN002',date:'2024-11-20',paid:380000,interest:12500,principal:367500,balanceAfter:132500,fine:50000},
+  {id:'RP002',loanId:'LN003',date:'2024-10-20',paid:1025000,interest:25000,principal:1000000,balanceAfter:0,fine:0},
+  {id:'RP003',loanId:'LN002',date:'2025-01-10',paid:12500,interest:12500,principal:0,balanceAfter:120000,fine:0},
+];
+let nextMid=6;
+let curUser=null;
+let curMemberId=null;
+let selGuarantors=[];
+let loanTabF='all';
+let curAcctTab='shares';
+let editMemberId=null;
+let rmMemberId=null;
+let pwdMemberId=null;
+
+// =================== UTILS ===================
+function fmt(n){return 'UGX '+Math.round(Number(n)||0).toLocaleString();}
+function fmtD(s){if(!s)return '—';let d=new Date(s);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+function todayStr(){return new Date().toISOString().split('T')[0];}
+function getMember(id){return members.find(m=>m.id===id);}
+function getLoan(id){return loans.find(l=>l.id===id);}
+function initials(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
+function isAdmin(){return curUser&&(curUser.role==='treasurer'||curUser.role==='chairperson');}
+function isMemberUser(){return curUser&&curUser.role==='member';}
+function deadlineFor(ds){
+  if(!ds)return '';
+  let d=new Date(ds),day=d.getDate(),mo=d.getMonth()+1,yr=d.getFullYear();
+  if(mo===12){mo=1;yr++;}else mo++;
+  let last=new Date(yr,mo,0).getDate();
+  return yr+'-'+String(mo).padStart(2,'0')+'-'+String(Math.min(day,last)).padStart(2,'0');
+}
+function isOverdue(l){
+  if(l.status==='cleared')return false;
+  let t=new Date();t.setHours(0,0,0,0);
+  return new Date(l.deadline)<t;
+}
+function loanPill(l){
+  if(l.status==='cleared')return '<span class="pill pill-b">Cleared</span>';
+  if(isOverdue(l))return '<span class="pill pill-r">Overdue</span>';
+  return '<span class="pill pill-g">Active</span>';
+}
+function rolePill(role){
+  if(role==='treasurer')return '<span class="pill pill-admin">Treasurer</span>';
+  if(role==='chairperson')return '<span class="pill pill-chair">Chairperson</span>';
+  return '<span class="pill pill-member">Member</span>';
+}
+function toast(msg,type='success'){
+  let t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast '+type+' show';
+  setTimeout(()=>{t.classList.remove('show');},3000);
+}
+function genId(pfx,arr){return pfx+String(arr.length+1).padStart(3,'0');}
+
+// =================== LOGIN ===================
+function doLogin(){
+  let u=document.getElementById('l-user').value.trim();
+  let p=document.getElementById('l-pass').value;
+  let user=users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.password===p);
+  if(!user){document.getElementById('login-err').textContent='Incorrect username or password.';return;}
+  curUser=user;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='block';
+  setupSidebar();
+  // route by role
+  if(isMemberUser()){
+    curMemberId=user.memberId;
+    showPage('myaccount');
+    renderMyAccount();
+  } else {
+    showPage('dashboard');
+    renderDashboard();
+  }
+}
+function doLogout(){
+  curUser=null;curMemberId=null;
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('l-user').value='';
+  document.getElementById('l-pass').value='';
+  document.getElementById('login-err').textContent='';
+}
+
+// =================== SIDEBAR SETUP ===================
+function setupSidebar(){
+  let av=document.getElementById('sb-avatar');
+  let nm=document.getElementById('sb-name');
+  let rl=document.getElementById('sb-role');
+  if(isMemberUser()){
+    let m=getMember(curUser.memberId);
+    av.textContent=m?initials(m.name):'M';
+    nm.textContent=m?m.name:curUser.username;
+    rl.textContent='Member';
+  } else {
+    av.textContent=curUser.role==='treasurer'?'TR':'CH';
+    nm.textContent=curUser.role==='treasurer'?'Treasurer':'Chairperson';
+    rl.textContent=curUser.role==='treasurer'?'Treasurer':'Chairperson';
+  }
+  let nav=document.getElementById('nav-links');
+  if(isMemberUser()){
+    nav.innerHTML=`
+      <div class="nav-section">My Account</div>
+      <div class="nav-item" onclick="navTo('myaccount',this)"><i class="ti ti-user"></i> My Account</div>
+    `;
+  } else {
+    nav.innerHTML=`
+      <div class="nav-section">Overview</div>
+      <div class="nav-item" onclick="navTo('dashboard',this)"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+      <div class="nav-section">Management</div>
+      <div class="nav-item" onclick="navTo('members',this)"><i class="ti ti-users"></i> Members</div>
+      <div class="nav-item" onclick="navTo('shares',this)"><i class="ti ti-piggy-bank"></i> Share Capital</div>
+      <div class="nav-item" onclick="navTo('loans',this)"><i class="ti ti-credit-card"></i> Loans</div>
+      <div class="nav-item" onclick="navTo('repayments',this)"><i class="ti ti-receipt"></i> Repayments</div>
+      <div class="nav-section">Reports</div>
+      <div class="nav-item" onclick="navTo('reports',this)"><i class="ti ti-chart-bar"></i> Group Reports</div>
+      <div class="nav-item" onclick="navTo('yearend',this)"><i class="ti ti-calendar-event"></i> Year-end</div>
+      <div class="nav-item" onclick="navTo('users',this)"><i class="ti ti-lock"></i> User Management</div>
+    `;
+  }
+}
+function navTo(page,el){
+  showPage(page);
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  closeSidebar();
+  ({
+    dashboard:renderDashboard,members:()=>renderMemberList(),
+    shares:renderShares,loans:()=>renderLoans(loanTabF),
+    repayments:renderRepayments,reports:renderReports,
+    yearend:renderYearEnd,users:renderUsers,
+    myaccount:renderMyAccount,
+  }[page]||function(){})();
+}
+function showPage(p){
+  document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));
+  let el=document.getElementById('page-'+p);
+  if(el)el.classList.remove('hidden');
+}
+
+// mobile sidebar
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebar-overlay').classList.add('open');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.remove('open');}
+
+// =================== MODALS ===================
+function openModal(id){
+  document.getElementById(id).classList.remove('hidden');
+  populateSelects();
+  let t=todayStr();
+  ['sa-date','la-date','ra-date','mn-joined','sd-date','se-date'].forEach(f=>{let e=document.getElementById(f);if(e&&!e.value)e.value=t;});
+  if(id==='l-add'){selGuarantors=[];renderGChips();}
+}
+function closeModal(id){
+  document.getElementById(id).classList.add('hidden');
+  ['ra-info-wrap','ra-preview-wrap','ra-fine-wrap','loan-preview-wrap','se-preview-wrap'].forEach(w=>{let e=document.getElementById(w);if(e)e.classList.add('hidden');});
+}
+function populateSelects(){
+  let opts='<option value="">-- select --</option>'+members.map(m=>`<option value="${m.id}">${m.name} (${m.id})</option>`).join('');
+  ['sa-member','la-member','la-gpick','sd-member'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=opts;});
+  let rl=document.getElementById('ra-loan');
+  if(rl)rl.innerHTML='<option value="">-- select loan --</option>'+
+    loans.filter(l=>l.status!=='cleared').map(l=>{let m=getMember(l.memberId);return `<option value="${l.id}">${l.id} — ${m?m.name:''} · ${fmt(l.balance)} remaining</option>`;}).join('');
+}
+
+// =================== DASHBOARD ===================
+function renderDashboard(){
+  document.getElementById('today-str').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let cap=members.reduce((a,m)=>a+m.shareCapital,0);
+  let actL=loans.filter(l=>l.status!=='cleared');
+  let bal=actL.reduce((a,l)=>a+l.balance,0);
+  let intEarned=repayments.reduce((a,r)=>a+r.interest,0);
+  let over=loans.filter(isOverdue);
+  document.getElementById('ds-cap').textContent=fmt(cap);
+  document.getElementById('ds-loan').textContent=fmt(bal);
+  document.getElementById('ds-int').textContent=fmt(intEarned);
+  document.getElementById('ds-over').textContent=over.length;
+  let alerts=document.getElementById('dash-alerts');
+  alerts.innerHTML='';
+  if(over.length)alerts.innerHTML+=`<div class="alert alert-r" style="margin-bottom:8px"><i class="ti ti-alert-triangle"></i>${over.length} loan(s) overdue — UGX 50,000 fine per missed deadline.</div>`;
+  document.getElementById('dash-loan-rows').innerHTML=[...loans].reverse().slice(0,5).map(l=>{let m=getMember(l.memberId);return `<tr><td>${m?m.name:'?'}</td><td class="num">${fmt(l.amount)}</td><td>${loanPill(l)}</td></tr>`;}).join('');
+  document.getElementById('dash-share-rows').innerHTML=[...members].sort((a,b)=>b.shareCapital-a.shareCapital).slice(0,5).map(m=>`<tr><td>${m.name}</td><td>${m.id}</td><td class="num">${fmt(m.shareCapital)}</td></tr>`).join('');
+}
+
+// =================== MEMBERS ===================
+function renderMemberList(filter){
+  let list=filter?members.filter(m=>m.name.toLowerCase().includes(filter.toLowerCase())||m.id.toLowerCase().includes(filter.toLowerCase())):members;
+  document.getElementById('m-count').textContent=list.length+' member'+(list.length!==1?'s':'');
+  document.getElementById('member-rows').innerHTML=list.map(m=>{
+    let al=loans.filter(l=>l.memberId===m.id&&l.status!=='cleared').length;
+    return `<tr>
+      <td><strong>${m.id}</strong></td>
+      <td><a href="#" onclick="openAccount('${m.id}');return false" style="color:var(--green);font-weight:700;text-decoration:none">${m.name}</a></td>
+      <td>${rolePill(m.role||'member')}</td>
+      <td>${m.phone}</td>
+      <td class="num">${fmt(m.shareCapital)}</td>
+      <td>${al?`<span class="pill pill-o">${al} loan${al>1?'s':''}</span>`:'<span class="pill pill-g">None</span>'}</td>
+      <td style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="btn btn-xs btn-primary" onclick="openAccount('${m.id}')"><i class="ti ti-user"></i></button>
+        <button class="btn btn-xs" onclick="openShareEditFor('${m.id}')"><i class="ti ti-coins"></i> Share</button>
+        <button class="btn btn-xs btn-gold" onclick="openPayLoanFor('${m.id}')"><i class="ti ti-credit-card"></i> Pay</button>
+        <button class="btn btn-xs" onclick="openPwdModal('${m.id}')"><i class="ti ti-key"></i></button>
+        <button class="btn btn-xs btn-red" onclick="openRemoveModal('${m.id}')"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="7" style="color:var(--text3);text-align:center;padding:20px">No members</td></tr>';
+}
+function addMember(){
+  let name=document.getElementById('mn-name').value.trim();
+  let phone=document.getElementById('mn-phone').value.trim();
+  if(!name||!phone){toast('Name and phone required.','error');return;}
+  let id='M'+String(nextMid++).padStart(3,'0');
+  let username=document.getElementById('mn-user').value.trim()||id;
+  let password=document.getElementById('mn-pass').value.trim()||phone;
+  members.push({id,name,phone,nid:document.getElementById('mn-nid').value,address:document.getElementById('mn-addr').value,joined:document.getElementById('mn-joined').value,shareCapital:0,role:'member'});
+  users.push({username,password,role:'member',memberId:id});
+  closeModal('m-add');
+  ['mn-name','mn-phone','mn-nid','mn-addr','mn-user','mn-pass'].forEach(f=>document.getElementById(f).value='');
+  renderMemberList();
+  toast('Member '+name+' added. Login: '+username+' / '+password);
+}
+function openRemoveModal(id){
+  let m=getMember(id);if(!m)return;
+  rmMemberId=id;
+  document.getElementById('rm-name').textContent=m.name;
+  document.getElementById('rm-id').textContent=m.id;
+  document.getElementById('m-remove').classList.remove('hidden');
+}
+function confirmRemoveMember(){
+  if(!rmMemberId)return;
+  members=members.filter(m=>m.id!==rmMemberId);
+  users=users.filter(u=>u.memberId!==rmMemberId);
+  closeModal('m-remove');
+  renderMemberList();
+  toast('Member removed.');
+  rmMemberId=null;
+}
+function openPwdModal(id){
+  let m=getMember(id);if(!m)return;
+  pwdMemberId=id;
+  document.getElementById('pwd-name').value=m.name+' ('+m.id+')';
+  document.getElementById('pwd-new').value='';
+  document.getElementById('m-pwd').classList.remove('hidden');
+}
+function savePassword(){
+  let np=document.getElementById('pwd-new').value.trim();
+  if(!np){toast('Enter a password.','error');return;}
+  let u=users.find(x=>x.memberId===pwdMemberId);
+  if(u)u.password=np;
+  closeModal('m-pwd');
+  toast('Password updated.');
+  pwdMemberId=null;
+}
+
+// =================== MEMBER ACCOUNT ===================
+function openAccount(id){
+  curMemberId=id;
+  showPage('account');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  let m=getMember(id);if(!m)return;
+  document.getElementById('acct-av').textContent=initials(m.name);
+  document.getElementById('acct-name').textContent=m.name;
+  document.getElementById('acct-meta').textContent=`${m.id} · Joined ${fmtD(m.joined)} · ${m.phone} · ${m.address}`;
+  let btns=document.getElementById('acct-btns');
+  btns.innerHTML=`<button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.3)" onclick="navTo('members',null)"><i class="ti ti-arrow-left"></i> Back</button>`;
+  if(isAdmin()){
+    btns.innerHTML+=`<button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.3)" onclick="openAddShareFor('${id}')"><i class="ti ti-plus"></i> Add Share</button>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.3)" onclick="openShareEditFor('${id}')"><i class="ti ti-coins"></i> Edit Share</button>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.3)" onclick="openPayLoanFor('${id}')"><i class="ti ti-credit-card"></i> Pay Loan</button>`;
+  }
+  renderAcctKpis(m);
+  // reset to shares tab
+  document.querySelectorAll('#acct-tabs .tab').forEach((t,i)=>{t.classList.toggle('active',i===0);});
+  curAcctTab='shares';
+  ['shares','loans','repayments','plan'].forEach(t=>document.getElementById('acct-'+t+'-panel').classList.toggle('hidden',t!=='shares'));
+  renderAcctTab('shares',m);
+}
+function renderAcctKpis(m){
+  let mL=loans.filter(l=>l.memberId===m.id);
+  let mR=repayments.filter(r=>mL.some(l=>l.id===r.loanId));
+  let intP=mR.reduce((a,r)=>a+r.interest,0);
+  let fines=mR.reduce((a,r)=>a+(r.fine||0),0);
+  let actL=mL.filter(l=>l.status!=='cleared').length;
+  document.getElementById('acct-kpis').innerHTML=`
+    <div class="acct-kpi"><div class="acct-kpi-label">Share Capital</div><div class="acct-kpi-val" style="color:var(--green)">${fmt(m.shareCapital)}</div></div>
+    <div class="acct-kpi"><div class="acct-kpi-label">Active Loans</div><div class="acct-kpi-val">${actL}</div></div>
+    <div class="acct-kpi"><div class="acct-kpi-label">Interest Paid</div><div class="acct-kpi-val" style="color:var(--gold)">${fmt(intP)}</div></div>
+    <div class="acct-kpi"><div class="acct-kpi-label">Fines</div><div class="acct-kpi-val" style="color:${fines?'var(--red2)':'inherit'}">${fmt(fines)}</div></div>
+  `;
+}
+function acctTab(tab,el){
+  curAcctTab=tab;
+  ['shares','loans','repayments','plan'].forEach(t=>document.getElementById('acct-'+t+'-panel').classList.toggle('hidden',t!==tab));
+  document.querySelectorAll('#acct-tabs .tab').forEach(t=>t.classList.remove('active'));
+  if(el)el.classList.add('active');
+  let m=getMember(curMemberId);if(m)renderAcctTab(tab,m);
+}
+function renderAcctTab(tab,m){
+  if(tab==='shares'){
+    let deps=shareDeposits.filter(s=>s.memberId===m.id).sort((a,b)=>new Date(a.date)-new Date(b.date));
+    let run=0;
+    document.getElementById('acct-share-rows').innerHTML=deps.map(s=>{
+      run+=s.type==='deduction'?-s.amount:s.amount;
+      return `<tr><td>${fmtD(s.date)}</td><td class="num" style="color:${s.type==='deduction'?'var(--red2)':'var(--green2)'}">${s.type==='deduction'?'- ':'+ '}${fmt(s.amount)}</td><td class="num">${fmt(Math.max(0,run))}</td><td>${s.type==='deduction'?'<span class="pill pill-r">Deduction</span>':'<span class="pill pill-g">Deposit</span>'}</td><td>${s.by}</td></tr>`;
+    }).join('')||'<tr><td colspan="5" style="color:var(--text3);text-align:center;padding:14px">No deposits</td></tr>';
+  }
+  if(tab==='loans'){
+    let mL=loans.filter(l=>l.memberId===m.id);
+    document.getElementById('acct-loan-rows').innerHTML=mL.map(l=>{
+      let gs=l.guarantors.map(g=>{let gm=getMember(g);return gm?gm.name.split(' ')[0]:'?';}).join(', ');
+      return `<tr><td><b>${l.id}</b></td><td class="num">${fmt(l.amount)}</td><td class="num">${fmt(l.balance)}</td><td>${fmtD(l.dateTaken)}</td><td>${fmtD(l.deadline)}</td><td style="font-size:11px">${gs}</td><td>${loanPill(l)}</td><td>${l.fines?'<span class="pill pill-r">'+fmt(l.fines)+'</span>':'—'}</td></tr>`;
+    }).join('')||'<tr><td colspan="8" style="color:var(--text3);text-align:center;padding:14px">No loans</td></tr>';
+  }
+  if(tab==='repayments'){
+    let mL=loans.filter(l=>l.memberId===m.id);
+    let mR=repayments.filter(r=>mL.some(l=>l.id===r.loanId)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+    document.getElementById('acct-repay-rows').innerHTML=mR.map(r=>`<tr><td>${fmtD(r.date)}</td><td>${r.loanId}</td><td class="num">${fmt(r.paid)}</td><td class="num" style="color:var(--gold)">${fmt(r.interest)}</td><td class="num" style="color:var(--green2)">${fmt(r.principal)}</td><td class="num">${fmt(r.balanceAfter)}</td><td>${r.fine?'<span class="pill pill-r">'+fmt(r.fine)+'</span>':'—'}</td></tr>`).join('')||'<tr><td colspan="7" style="color:var(--text3);text-align:center;padding:14px">No repayments</td></tr>';
+  }
+  if(tab==='plan'){renderPaymentPlan(m);}
+}
+
+// =================== PAYMENT PLAN ===================
+function renderPaymentPlan(m){
+  let mLoans=loans.filter(l=>l.memberId===m.id&&l.status!=='cleared');
+  let container=document.getElementById('acct-plan-content');
+  if(!mLoans.length){container.innerHTML='<div style="padding:20px;color:var(--text3);text-align:center">No active loans. Payment plan will appear when a loan is issued.</div>';return;}
+  let months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+  let year=2025;
+  let today=new Date();
+  let html='';
+  mLoans.forEach(loan=>{
+    html+=`<div style="padding:14px 18px;border-bottom:1px solid var(--border);font-weight:700;color:var(--text2);font-size:12px">Loan ${loan.id} — Principal: ${fmt(loan.amount)} · Monthly Interest: ${fmt(loan.amount*0.025)}</div>`;
+    html+='<div class="plan-grid">';
+    let loanReps=repayments.filter(r=>r.loanId===loan.id);
+    months.forEach((mn,idx)=>{
+      let mo=idx+1;
+      let moDate=new Date(year,mo-1,1);
+      let deadlineDay=new Date(loan.deadline);
+      let isPast=today>new Date(year,mo,0);
+      let moReps=loanReps.filter(r=>{let d=new Date(r.date);return d.getFullYear()===year&&d.getMonth()===mo-1;});
+      let moInterest=loan.amount*0.025;
+      let moPaid=moReps.reduce((a,r)=>a+r.paid,0);
+      let pct=Math.min(100,Math.round(moPaid/moInterest*100));
+      let statusClass='';let statusLabel='Upcoming';
+      if(isPast){
+        if(moPaid>=moInterest){statusClass='paid';statusLabel='Interest Covered';}
+        else if(moPaid>0){statusClass='partial';statusLabel='Partial';}
+        else{statusClass='late';statusLabel='Missed';}
+      } else if(moDate.getMonth()===today.getMonth()&&moDate.getFullYear()===today.getFullYear()){
+        statusClass=moPaid>=moInterest?'paid':'';statusLabel=moPaid>=moInterest?'Interest Covered':'Current Month';
+      } else {statusClass='upcoming';}
+      html+=`<div class="plan-month ${statusClass}">
+        <div class="plan-month-name">${mn} ${year}</div>
+        <div style="font-size:11px;color:var(--text2)">Interest due: ${fmt(moInterest)}</div>
+        <div style="font-size:11px;color:var(--text2)">Paid: ${fmt(moPaid)}</div>
+        <div class="plan-progress"><div class="plan-progress-bar" style="width:${pct}%;background:${statusClass==='late'?'var(--red2)':statusClass==='partial'?'var(--gold2)':'var(--green2)'}"></div></div>
+        <div style="font-size:10px;font-weight:700;color:${statusClass==='paid'?'var(--green)':statusClass==='late'?'var(--red2)':statusClass==='partial'?'var(--gold)':'var(--text3)'}">${statusLabel}</div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  container.innerHTML=html;
+}
+
+// =================== MY ACCOUNT (member self) ===================
+function renderMyAccount(){
+  let m=getMember(curUser.memberId);
+  if(!m){document.getElementById('my-acct-body').innerHTML='<div style="padding:40px;text-align:center;color:var(--text3)">Account not found.</div>';return;}
+  let mL=loans.filter(l=>l.memberId===m.id);
+  let mR=repayments.filter(r=>mL.some(l=>l.id===r.loanId));
+  let intP=mR.reduce((a,r)=>a+r.interest,0);
+  let fines=mR.reduce((a,r)=>a+(r.fine||0),0);
+  let actL=mL.filter(l=>l.status!=='cleared');
+  // share deposits
+  let deps=shareDeposits.filter(s=>s.memberId===m.id).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let run=0;
+  let shareRows=deps.map(s=>{run+=s.type==='deduction'?-s.amount:s.amount;return `<tr><td>${fmtD(s.date)}</td><td class="num" style="color:${s.type==='deduction'?'var(--red2)':'var(--green2)'}">${s.type==='deduction'?'- ':'+ '}${fmt(s.amount)}</td><td class="num">${fmt(Math.max(0,run))}</td><td>${s.type==='deduction'?'<span class="pill pill-r">Deduction</span>':'<span class="pill pill-g">Deposit</span>'}</td><td>${s.by}</td></tr>`;}).join('');
+  let loanRows=mL.map(l=>{let gs=l.guarantors.map(g=>{let gm=getMember(g);return gm?gm.name.split(' ')[0]:'?';}).join(', ');return `<tr><td><b>${l.id}</b></td><td class="num">${fmt(l.amount)}</td><td class="num">${fmt(l.balance)}</td><td>${fmtD(l.dateTaken)}</td><td>${fmtD(l.deadline)}</td><td style="font-size:11px">${gs}</td><td>${loanPill(l)}</td><td>${l.fines?'<span class="pill pill-r">'+fmt(l.fines)+'</span>':'—'}</td></tr>`;}).join('');
+  let repRows=mR.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(r=>`<tr><td>${fmtD(r.date)}</td><td>${r.loanId}</td><td class="num">${fmt(r.paid)}</td><td class="num" style="color:var(--gold)">${fmt(r.interest)}</td><td class="num" style="color:var(--green2)">${fmt(r.principal)}</td><td class="num">${fmt(r.balanceAfter)}</td><td>${r.fine?'<span class="pill pill-r">'+fmt(r.fine)+'</span>':'—'}</td></tr>`).join('');
+
+  // plan
+  let months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+  let year=2025;let today=new Date();
+  let planHtml='';
+  if(actL.length){
+    actL.forEach(loan=>{
+      planHtml+=`<div style="padding:10px 14px;background:var(--surface2);font-size:11px;font-weight:700;color:var(--text2)">Loan ${loan.id} · ${fmt(loan.amount*0.025)} interest/month</div><div class="plan-grid" style="padding:12px">`;
+      months.forEach((mn,idx)=>{
+        let mo=idx+1;let moDate=new Date(year,mo-1,1);
+        let isPast=today>new Date(year,mo,0);
+        let lReps=repayments.filter(r=>r.loanId===loan.id);
+        let moReps=lReps.filter(r=>{let d=new Date(r.date);return d.getFullYear()===year&&d.getMonth()===mo-1;});
+        let moInterest=loan.amount*0.025;let moPaid=moReps.reduce((a,r)=>a+r.paid,0);
+        let pct=Math.min(100,Math.round(moPaid/moInterest*100));
+        let sc='',sl='Upcoming';
+        if(isPast){sc=moPaid>=moInterest?'paid':moPaid>0?'partial':'late';sl=sc==='paid'?'Covered':sc==='partial'?'Partial':'Missed';}
+        else if(moDate.getMonth()===today.getMonth()&&moDate.getFullYear()===today.getFullYear()){sc=moPaid>=moInterest?'paid':'';sl=moPaid>=moInterest?'Covered':'Current';}
+        planHtml+=`<div class="plan-month ${sc}"><div class="plan-month-name">${mn}</div><div style="font-size:10px;color:var(--text2)">Due: ${fmt(moInterest)}</div><div style="font-size:10px;color:var(--text2)">Paid: ${fmt(moPaid)}</div><div class="plan-progress"><div class="plan-progress-bar" style="width:${pct}%;background:${sc==='late'?'var(--red2)':sc==='partial'?'var(--gold2)':'var(--green2)'}"></div></div><div style="font-size:9px;font-weight:700;color:${sc==='paid'?'var(--green)':sc==='late'?'var(--red2)':sc==='partial'?'var(--gold)':'var(--text3)'}">${sl}</div></div>`;
+      });
+      planHtml+='</div>';
+    });
+  }else planHtml='<div style="padding:16px;color:var(--text3);font-size:12px">No active loans.</div>';
+
+  document.getElementById('my-acct-body').innerHTML=`
+    <div class="acct-hero">
+      <div class="acct-av">${initials(m.name)}</div>
+      <div><div class="acct-info-name">${m.name}</div><div class="acct-info-meta">${m.id} · ${m.phone} · ${m.address}</div></div>
+    </div>
+    <div class="acct-kpis">
+      <div class="acct-kpi"><div class="acct-kpi-label">Share Capital</div><div class="acct-kpi-val" style="color:var(--green)">${fmt(m.shareCapital)}</div></div>
+      <div class="acct-kpi"><div class="acct-kpi-label">Active Loans</div><div class="acct-kpi-val">${actL.length}</div></div>
+      <div class="acct-kpi"><div class="acct-kpi-label">Interest Paid</div><div class="acct-kpi-val" style="color:var(--gold)">${fmt(intP)}</div></div>
+      <div class="acct-kpi"><div class="acct-kpi-label">Fines</div><div class="acct-kpi-val" style="color:${fines?'var(--red2)':'inherit'}">${fmt(fines)}</div></div>
+    </div>
+    <div style="padding:0 24px 24px;margin-top:16px">
+      <div class="alert alert-o" style="margin-bottom:14px"><i class="ti ti-eye"></i> This is a read-only view of your account. Contact the Treasurer or Chairperson for any changes.</div>
+      <div class="tabs">
+        <div class="tab active" onclick="myTab('sh',this)">Share Deposits</div>
+        <div class="tab" onclick="myTab('ln',this)">Loans</div>
+        <div class="tab" onclick="myTab('rp',this)">Repayments</div>
+        <div class="tab" onclick="myTab('pl',this)">Payment Plan</div>
+      </div>
+      <div id="my-sh" class="card" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th class="num">Amount</th><th class="num">Total</th><th>Type</th><th>By</th></tr></thead><tbody>${shareRows||'<tr><td colspan="5" style="color:var(--text3);text-align:center;padding:14px">No deposits</td></tr>'}</tbody></table></div></div>
+      <div id="my-ln" class="card hidden" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Loan #</th><th class="num">Amount</th><th class="num">Balance</th><th>Taken</th><th>Deadline</th><th>Guarantors</th><th>Status</th><th>Fine</th></tr></thead><tbody>${loanRows||'<tr><td colspan="8" style="color:var(--text3);text-align:center;padding:14px">No loans</td></tr>'}</tbody></table></div></div>
+      <div id="my-rp" class="card hidden" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Loan #</th><th class="num">Paid</th><th class="num">Interest</th><th class="num">Principal</th><th class="num">Bal. After</th><th>Fine</th></tr></thead><tbody>${repRows||'<tr><td colspan="7" style="color:var(--text3);text-align:center;padding:14px">No repayments</td></tr>'}</tbody></table></div></div>
+      <div id="my-pl" class="card hidden" style="border-radius:0 0 var(--rlg) var(--rlg);border-top:none">${planHtml}</div>
+    </div>`;
+}
+function myTab(t,el){
+  ['sh','ln','rp','pl'].forEach(x=>document.getElementById('my-'+x).classList.toggle('hidden',x!==t));
+  el.parentElement.querySelectorAll('.tab').forEach(tab=>tab.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// =================== SHARES ===================
+function renderShares(){
+  let sorted=[...shareDeposits].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let run={};
+  document.getElementById('share-rows').innerHTML=sorted.map(s=>{
+    let m=getMember(s.memberId);
+    if(s.type==='deduction')run[s.memberId]=(run[s.memberId]||0)-s.amount;
+    else run[s.memberId]=(run[s.memberId]||0)+s.amount;
+    return `<tr><td>${fmtD(s.date)}</td><td>${m?m.name:'?'}</td><td>${s.memberId}</td>
+      <td class="num" style="color:${s.type==='deduction'?'var(--red2)':'var(--green2)'}">${s.type==='deduction'?'- ':'+ '}${fmt(s.amount)}</td>
+      <td>${s.type==='deduction'?'<span class="pill pill-r">Deduction</span>':'<span class="pill pill-g">Deposit</span>'}</td>
+      <td class="num">${fmt(Math.max(0,run[s.memberId]))}</td>
+      <td style="font-size:11px">${s.note||'—'}</td>
+      <td>${s.by}</td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="8" style="color:var(--text3);text-align:center;padding:20px">No transactions</td></tr>';
+}
+function addShare(overrideMember){
+  let mId=overrideMember||document.getElementById('sa-member').value;
+  let amt=parseFloat(document.getElementById('sa-amount').value);
+  let date=document.getElementById('sa-date').value;
+  let by=document.getElementById('sa-by').value||'Treasurer';
+  if(!mId||!amt||!date){toast('Fill all required fields.','error');return;}
+  shareDeposits.push({id:genId('SD',shareDeposits),memberId:mId,amount:amt,date,type:'deposit',note:'',by});
+  let m=members.find(x=>x.id===mId);if(m)m.shareCapital+=amt;
+  closeModal('s-add');document.getElementById('sa-amount').value='';
+  renderShares();
+  if(curMemberId===mId){let mm=getMember(mId);if(mm){renderAcctKpis(mm);if(curAcctTab==='shares')renderAcctTab('shares',mm);}}
+  toast('Share deposit saved.');
+}
+function openAddShareFor(id){openModal('s-add');document.getElementById('sa-member').value=id;}
+function openShareEditFor(id){
+  editMemberId=id;
+  let m=getMember(id);if(!m)return;
+  document.getElementById('se-name').value=m.name+' ('+m.id+')';
+  document.getElementById('se-current').value=fmt(m.shareCapital);
+  document.getElementById('se-amount').value='';
+  document.getElementById('se-reason').value='';
+  document.getElementById('se-date').value=todayStr();
+  document.getElementById('s-edit').classList.remove('hidden');
+}
+function sePreview(){
+  let amt=parseFloat(document.getElementById('se-amount').value)||0;
+  let action=document.getElementById('se-action').value;
+  let m=getMember(editMemberId);if(!m)return;
+  let wrap=document.getElementById('se-preview-wrap');
+  if(!amt){wrap.classList.add('hidden');return;}
+  wrap.classList.remove('hidden');
+  let newVal=action==='add'?m.shareCapital+amt:action==='deduct'?Math.max(0,m.shareCapital-amt):amt;
+  document.getElementById('se-preview').innerHTML=`
+    <div class="ptitle">Share Capital Change Preview</div>
+    <div class="mini-row"><span class="mrl">Current</span><span>${fmt(m.shareCapital)}</span></div>
+    <div class="mini-row"><span class="mrl">${action==='add'?'+ Deposit':action==='deduct'?'− Deduction':'= Set to'}</span><span>${fmt(amt)}</span></div>
+    <div class="mini-row"><span class="mrl">New Balance</span><strong>${fmt(newVal)}</strong></div>
+  `;
+}
+function applyShareEdit(){
+  let amt=parseFloat(document.getElementById('se-amount').value);
+  let action=document.getElementById('se-action').value;
+  let reason=document.getElementById('se-reason').value.trim();
+  let date=document.getElementById('se-date').value;
+  let by=document.getElementById('se-by').value||'Treasurer';
+  if(!amt||!reason){toast('Amount and reason required.','error');return;}
+  let m=getMember(editMemberId);if(!m)return;
+  let oldCap=m.shareCapital;
+  if(action==='add'){m.shareCapital+=amt;shareDeposits.push({id:genId('SD',shareDeposits),memberId:editMemberId,amount:amt,date,type:'deposit',note:reason,by});}
+  else if(action==='deduct'){let deduct=Math.min(amt,m.shareCapital);m.shareCapital=Math.max(0,m.shareCapital-deduct);shareDeposits.push({id:genId('SD',shareDeposits),memberId:editMemberId,amount:deduct,date,type:'deduction',note:reason,by});}
+  else{let diff=amt-m.shareCapital;if(diff>0){m.shareCapital=amt;shareDeposits.push({id:genId('SD',shareDeposits),memberId:editMemberId,amount:diff,date,type:'deposit',note:reason+' (adjustment)',by});}else if(diff<0){m.shareCapital=amt;shareDeposits.push({id:genId('SD',shareDeposits),memberId:editMemberId,amount:Math.abs(diff),date,type:'deduction',note:reason+' (adjustment)',by});}}
+  closeModal('s-edit');renderShares();
+  if(curMemberId===editMemberId){let mm=getMember(editMemberId);if(mm){renderAcctKpis(mm);renderAcctTab(curAcctTab,mm);}}
+  toast('Share capital updated: '+fmt(oldCap)+' → '+fmt(getMember(editMemberId).shareCapital));
+}
+function toggleDeductScope(){
+  let scope=document.getElementById('sd-scope').value;
+  document.getElementById('sd-member-wrap').classList.toggle('hidden',scope==='all');
+}
+function doDeduction(){
+  let scope=document.getElementById('sd-scope').value;
+  let amt=parseFloat(document.getElementById('sd-amount').value);
+  let date=document.getElementById('sd-date').value;
+  let note=document.getElementById('sd-note').value.trim();
+  let by=document.getElementById('sd-by').value||'Chairperson';
+  if(!amt||!date||!note){toast('Fill all fields.','error');return;}
+  if(scope==='single'){
+    let mId=document.getElementById('sd-member').value;
+    if(!mId){toast('Select a member.','error');return;}
+    let m=getMember(mId);if(!m)return;
+    let deduct=Math.min(amt,m.shareCapital);
+    m.shareCapital=Math.max(0,m.shareCapital-deduct);
+    shareDeposits.push({id:genId('SD',shareDeposits),memberId:mId,amount:deduct,date,type:'deduction',note,by});
+    toast('Deducted '+fmt(deduct)+' from '+m.name);
+  } else {
+    members.forEach(m=>{
+      let deduct=Math.min(amt,m.shareCapital);
+      m.shareCapital=Math.max(0,m.shareCapital-deduct);
+      shareDeposits.push({id:genId('SD',shareDeposits),memberId:m.id,amount:deduct,date,type:'deduction',note,by});
+    });
+    toast('Group deduction of '+fmt(amt)+' applied to all members.');
+  }
+  closeModal('s-deduct');renderShares();
+}
+
+// =================== LOANS ===================
+function calcDeadline(){document.getElementById('la-deadline').value=deadlineFor(document.getElementById('la-date').value);}
+function loanCalcPreview(){
+  let amt=parseFloat(document.getElementById('la-amount').value);
+  let wrap=document.getElementById('loan-preview-wrap');
+  if(!amt){wrap.classList.add('hidden');return;}
+  wrap.classList.remove('hidden');
+  document.getElementById('loan-preview').innerHTML=`
+    <div class="mini-row"><span class="mrl">Principal</span><span>${fmt(amt)}</span></div>
+    <div class="mini-row"><span class="mrl">Monthly Interest (2.5%)</span><span>${fmt(amt*0.025)}</span></div>
+    <div class="mini-row"><span class="mrl">Minimum monthly payment</span><span>${fmt(amt*0.025)}</span></div>
+  `;
+}
+function addGuarantor(){
+  let val=document.getElementById('la-gpick').value;
+  let bwr=document.getElementById('la-member').value;
+  if(!val)return;if(val===bwr){toast('Borrower cannot be guarantor.','error');return;}
+  if(selGuarantors.includes(val)){toast('Already added.','error');return;}
+  if(selGuarantors.length>=5){toast('Max 5 guarantors.','error');return;}
+  selGuarantors.push(val);renderGChips();
+}
+function removeG(id){selGuarantors=selGuarantors.filter(g=>g!==id);renderGChips();}
+function renderGChips(){
+  document.getElementById('gchips').innerHTML=selGuarantors.map(id=>{let m=getMember(id);return `<div class="gchip">${m?m.name:id}<span class="rm" onclick="removeG('${id}')">×</span></div>`;}).join('');
+  let n=selGuarantors.length;
+  document.getElementById('gmsg').textContent=n+' selected'+(n<2?' — need at least 2':n>5?' — max 5':' ✓');
+}
+function renderLoans(filter){
+  loanTabF=filter||'all';
+  let today=new Date();today.setHours(0,0,0,0);
+  let list=loans.filter(l=>{
+    if(filter==='active')return l.status!=='cleared'&&!isOverdue(l);
+    if(filter==='overdue')return isOverdue(l);
+    if(filter==='cleared')return l.status==='cleared';
+    return true;
+  });
+  document.getElementById('loan-rows').innerHTML=list.map(l=>{
+    let m=getMember(l.memberId);
+    let gs=l.guarantors.map(g=>{let gm=getMember(g);return gm?gm.name.split(' ')[0]:'?';}).join(', ');
+    return `<tr><td><b>${l.id}</b></td><td>${m?m.name:'?'}</td><td class="num">${fmt(l.amount)}</td><td class="num">${fmt(l.balance)}</td><td class="num">${fmt(l.amount*0.025)}</td><td>${fmtD(l.dateTaken)}</td><td>${fmtD(l.deadline)}</td><td style="font-size:11px">${gs}</td><td>${loanPill(l)}</td><td>${l.fines?'<span class="pill pill-r">'+fmt(l.fines)+'</span>':'—'}</td></tr>`;
+  }).join('')||'<tr><td colspan="10" style="color:var(--text3);text-align:center;padding:20px">No loans</td></tr>';
+}
+function loanTab(f,el){
+  document.querySelectorAll('#loan-tabs .tab').forEach(t=>t.classList.remove('active'));
+  if(el)el.classList.add('active');
+  renderLoans(f);
+}
+function issueLoan(){
+  let mId=document.getElementById('la-member').value;
+  let amt=parseFloat(document.getElementById('la-amount').value);
+  let date=document.getElementById('la-date').value;
+  let deadline=document.getElementById('la-deadline').value;
+  if(!mId||!amt||!date){toast('Fill required fields.','error');return;}
+  if(selGuarantors.length<2){toast('At least 2 guarantors required.','error');return;}
+  loans.push({id:genId('LN',loans),memberId:mId,amount:amt,balance:amt,dateTaken:date,deadline,guarantors:[...selGuarantors],notes:document.getElementById('la-notes').value,status:'active',fines:0});
+  closeModal('l-add');document.getElementById('la-amount').value='';document.getElementById('la-notes').value='';selGuarantors=[];
+  renderLoans();toast('Loan issued.');
+}
+
+// =================== REPAYMENTS ===================
+function openPayLoanFor(id){
+  openModal('r-add');
+  let mLoans=loans.filter(l=>l.memberId===id&&l.status!=='cleared');
+  let rl=document.getElementById('ra-loan');
+  rl.innerHTML='<option value="">-- select loan --</option>'+mLoans.map(l=>`<option value="${l.id}">${l.id} · ${fmt(l.balance)} outstanding</option>`).join('');
+  if(mLoans.length===1){rl.value=mLoans[0].id;showLoanInfo();}
+}
+function showLoanInfo(){
+  let lid=document.getElementById('ra-loan').value;
+  let wrap=document.getElementById('ra-info-wrap');
+  let fineWrap=document.getElementById('ra-fine-wrap');
+  if(!lid){wrap.classList.add('hidden');fineWrap.classList.add('hidden');return;}
+  let l=getLoan(lid);if(!l)return;
+  wrap.classList.remove('hidden');
+  document.getElementById('ra-loan-det').innerHTML=`
+    <div class="ptitle">Loan Details</div>
+    <div class="mini-row"><span class="mrl">Principal</span><span>${fmt(l.amount)}</span></div>
+    <div class="mini-row"><span class="mrl">Outstanding Balance</span><span>${fmt(l.balance)}</span></div>
+    <div class="mini-row"><span class="mrl">Monthly Interest (2.5%)</span><span>${fmt(l.amount*0.025)}</span></div>
+    <div class="mini-row"><span class="mrl">Deadline</span><span>${fmtD(l.deadline)}</span></div>
+  `;
+  if(isOverdue(l)&&l.fines===0)fineWrap.classList.remove('hidden');else fineWrap.classList.add('hidden');
+  repayPreview();
+}
+function repayPreview(){
+  let lid=document.getElementById('ra-loan').value;
+  let paid=parseFloat(document.getElementById('ra-amount').value)||0;
+  let wrap=document.getElementById('ra-preview-wrap');
+  if(!lid||!paid){wrap.classList.add('hidden');return;}
+  let l=getLoan(lid);if(!l){wrap.classList.add('hidden');return;}
+  let interest=l.amount*0.025;
+  let intP=Math.min(paid,interest);
+  let prinP=Math.max(0,paid-intP);
+  let newBal=Math.max(0,l.balance-prinP);
+  wrap.classList.remove('hidden');
+  document.getElementById('ra-preview').innerHTML=`
+    <div class="mini-row"><span class="mrl">Amount Paid</span><span>${fmt(paid)}</span></div>
+    <div class="mini-row"><span class="mrl" style="color:var(--gold)">→ Interest portion</span><span style="color:var(--gold)">${fmt(intP)}</span></div>
+    <div class="mini-row"><span class="mrl" style="color:var(--green2)">→ Principal reduction</span><span style="color:var(--green2)">${fmt(prinP)}</span></div>
+    <div class="mini-row"><span class="mrl">Remaining balance</span><strong>${fmt(newBal)}</strong></div>
+    ${newBal===0?'<div style="font-size:11px;color:var(--green);margin-top:6px;font-weight:700">✓ Loan will be fully cleared.</div>':''}
+  `;
+}
+function renderRepayments(){
+  document.getElementById('repay-rows').innerHTML=[...repayments].reverse().map(r=>{
+    let l=getLoan(r.loanId);let m=l?getMember(l.memberId):null;
+    return `<tr><td>${fmtD(r.date)}</td><td>${r.loanId}</td><td>${m?m.name:'?'}</td><td class="num">${fmt(r.paid)}</td><td class="num" style="color:var(--gold)">${fmt(r.interest)}</td><td class="num" style="color:var(--green2)">${fmt(r.principal)}</td><td class="num">${fmt(r.balanceAfter)}</td><td>${r.fine?'<span class="pill pill-r">'+fmt(r.fine)+'</span>':'—'}</td></tr>`;
+  }).join('')||'<tr><td colspan="8" style="color:var(--text3);text-align:center;padding:20px">No repayments</td></tr>';
+}
+function recordRepayment(){
+  let lid=document.getElementById('ra-loan').value;
+  let paid=parseFloat(document.getElementById('ra-amount').value);
+  let date=document.getElementById('ra-date').value;
+  if(!lid||!paid||!date){toast('Fill all fields.','error');return;}
+  let l=getLoan(lid);if(!l){toast('Loan not found.','error');return;}
+  let fine=(isOverdue(l)&&l.fines===0)?50000:0;
+  let interest=l.amount*0.025;
+  let intP=Math.min(paid,interest);
+  let prinP=Math.max(0,paid-intP);
+  let newBal=Math.max(0,l.balance-prinP);
+  if(fine)l.fines+=fine;
+  l.balance=newBal;
+  if(newBal===0)l.status='cleared';
+  repayments.push({id:genId('RP',repayments),loanId:lid,date,paid,interest:intP,principal:prinP,balanceAfter:newBal,fine});
+  closeModal('r-add');document.getElementById('ra-amount').value='';
+  renderRepayments();
+  if(curMemberId&&l.memberId===curMemberId){let mm=getMember(curMemberId);if(mm){renderAcctKpis(mm);renderAcctTab(curAcctTab,mm);}}
+  toast('Payment recorded.'+(fine?' Fine of '+fmt(fine)+' applied.':''));
+}
+
+// =================== REPORTS ===================
+function renderReports(){
+  let cap=members.reduce((a,m)=>a+m.shareCapital,0);
+  let actL=loans.filter(l=>l.status!=='cleared');
+  let lentT=loans.reduce((a,l)=>a+l.amount,0);
+  let balT=actL.reduce((a,l)=>a+l.balance,0);
+  let intT=repayments.reduce((a,r)=>a+r.interest,0);
+  let fineT=repayments.reduce((a,r)=>a+(r.fine||0),0);
+  let over=loans.filter(isOverdue);
+  document.getElementById('rep-port').innerHTML=`
+    <div class="mini-row"><span class="mrl">Members</span><strong>${members.length}</strong></div>
+    <div class="mini-row"><span class="mrl">Total Share Capital</span><strong>${fmt(cap)}</strong></div>
+    <div class="mini-row"><span class="mrl">Total Loans Issued</span><strong>${fmt(lentT)}</strong></div>
+    <div class="mini-row"><span class="mrl">Outstanding Balances</span><strong>${fmt(balT)}</strong></div>
+    <div class="mini-row"><span class="mrl">Interest Collected</span><strong>${fmt(intT)}</strong></div>
+    <div class="mini-row"><span class="mrl">Fines Collected</span><strong>${fmt(fineT)}</strong></div>
+    <div class="mini-row"><span class="mrl">Total Nov Pool</span><strong style="color:var(--green)">${fmt(cap+intT+fineT)}</strong></div>
+  `;
+  document.getElementById('rep-loans').innerHTML=`
+    <div class="mini-row"><span class="mrl">Total Loans</span><strong>${loans.length}</strong></div>
+    <div class="mini-row"><span class="mrl">Active</span><strong>${actL.length}</strong></div>
+    <div class="mini-row"><span class="mrl">Cleared</span><strong>${loans.filter(l=>l.status==='cleared').length}</strong></div>
+    <div class="mini-row"><span class="mrl">Overdue</span><strong style="color:var(--red2)">${over.length}</strong></div>
+  `;
+  document.getElementById('rep-fines').innerHTML=repayments.filter(r=>r.fine).map(r=>{let l=getLoan(r.loanId);let m=l?getMember(l.memberId):null;return `<div class="mini-row"><span class="mrl">${m?m.name:'?'} · ${fmtD(r.date)}</span><span style="color:var(--red2)">${fmt(r.fine)}</span></div>`;}).join('')||'<div style="color:var(--text3);font-size:12px">No fines.</div>';
+  let today=new Date();today.setHours(0,0,0,0);
+  document.getElementById('rep-risk').innerHTML=over.map(l=>{let m=getMember(l.memberId);let days=Math.floor((today-new Date(l.deadline))/86400000);return `<div class="mini-row"><span class="mrl">${m?m.name:'?'} · ${days}d late</span><span style="color:var(--red2)">${fmt(l.balance)}</span></div>`;}).join('')||'<div style="color:var(--text3);font-size:12px">No overdue loans.</div>';
+  document.getElementById('rep-members').innerHTML=members.map(m=>{
+    let mL=loans.filter(l=>l.memberId===m.id);
+    let al=mL.filter(l=>l.status!=='cleared').length;
+    let tb=mL.reduce((a,l)=>a+l.amount,0);
+    let mR=repayments.filter(r=>mL.some(l=>l.id===r.loanId));
+    let mi=mR.reduce((a,r)=>a+r.interest,0);
+    let mf=mR.reduce((a,r)=>a+(r.fine||0),0);
+    return `<tr><td>${m.id}</td><td>${m.name}</td><td class="num">${fmt(m.shareCapital)}</td><td>${al||'0'}</td><td class="num">${fmt(tb)}</td><td class="num">${fmt(mi)}</td><td class="num">${mf?`<span class="pill pill-r">${fmt(mf)}</span>`:'—'}</td></tr>`;
+  }).join('');
+}
+
+// =================== YEAR-END ===================
+function renderYearEnd(){
+  let cap=members.reduce((a,m)=>a+m.shareCapital,0);
+  let intT=repayments.reduce((a,r)=>a+r.interest,0);
+  let fineT=repayments.reduce((a,r)=>a+(r.fine||0),0);
+  let pool=intT+fineT;
+  document.getElementById('ye-pool').innerHTML=`
+    <div class="mini-row"><span class="mrl">Total Share Capital (returned)</span><strong>${fmt(cap)}</strong></div>
+    <div class="mini-row"><span class="mrl">Interest Earned</span><strong>${fmt(intT)}</strong></div>
+    <div class="mini-row"><span class="mrl">Fines Collected</span><strong>${fmt(fineT)}</strong></div>
+    <div class="mini-row"><span class="mrl">Profit Pool</span><strong style="color:var(--green)">${fmt(pool)}</strong></div>
+  `;
+  document.getElementById('ye-rows').innerHTML=[...members].sort((a,b)=>b.shareCapital-a.shareCapital).map(m=>{
+    let pct=cap>0?(m.shareCapital/cap*100).toFixed(2):0;
+    let profit=cap>0?Math.floor(pool*(m.shareCapital/cap)):0;
+    return `<tr><td>${m.id}</td><td>${m.name}</td><td class="num">${fmt(m.shareCapital)}</td><td class="num">${pct}%</td><td class="num" style="color:var(--green2)">${fmt(profit)}</td><td class="num"><strong>${fmt(m.shareCapital+profit)}</strong></td></tr>`;
+  }).join('');
+}
+
+// =================== USER MANAGEMENT ===================
+function renderUsers(){
+  document.getElementById('user-rows').innerHTML=users.map(u=>{
+    let m=u.memberId?getMember(u.memberId):null;
+    return `<tr>
+      <td>${u.memberId||'—'}</td>
+      <td>${m?m.name:u.name}</td>
+      <td><code style="background:var(--surface2);padding:2px 7px;border-radius:4px;font-size:12px">${u.username}</code></td>
+      <td>${rolePill(u.role)}</td>
+      <td><span style="font-size:11px;color:var(--text3)">••••••••</span></td>
+      <td>${u.memberId?`<button class="btn btn-xs" onclick="openPwdModal('${u.memberId}')"><i class="ti ti-key"></i> Reset</button>`:'<span style="color:var(--text3);font-size:11px">Admin account</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// =================== DOWNLOAD ===================
+function downloadApp(){
+  let blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BigDeal_System.html';a.click();URL.revokeObjectURL(a.href);
+  toast('Downloaded as BigDeal_System.html');
+}
+
+// =================== INIT ===================
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')document.querySelectorAll('.modal-bg').forEach(m=>{if(!m.classList.contains('hidden'))m.classList.add('hidden');});
+});
+
+</script></body></html>
